@@ -1,0 +1,20 @@
+{
+  "id": "/padel/",
+  "name": "Падел — ракетки с гарантом",
+  "short_name": "Падел",
+  "description": "Ракетки и расходники для падела от игроков и магазинов. Деньги под защитой до получения.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "/padel/",
+  "scope": "/padel/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "categories": ["shopping", "sports"],
+  "icons": [
+    { "src": "/padel/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/padel/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/padel/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

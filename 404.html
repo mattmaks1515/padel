@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, shrink-to-fit=no" />
+    <title>BANDEJA</title>
+    <meta name="description" content="Ракетки и расходники для падела от игроков и магазинов. Деньги под защитой до получения." />
+    <!-- Демо на тестовых данных: открыто по ссылке, но закрыто от поисковиков (D-118). -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="build" content="202612071244-efb0471" />
+
+    <!-- Веб-приложение на экране Домой: iPhone (apple-*) и Android (manifest). -->
+    <link rel="manifest" href="/padel/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Падел" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="application-name" content="Падел" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/padel/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/padel/icon-192.png" />
+
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <style id="app-feel">
+      /* Поведение как у приложения: без резинки страницы, подсветки тапа, выделения текста и зума по двойному тапу. */
+      :root {
+        --boot-bg: #ffffff;
+        --boot-ink: #0f1a15;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        background: var(--boot-bg);
+      }
+      body {
+        margin: 0;
+        background: var(--boot-bg);
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: manipulation;
+        -webkit-font-smoothing: antialiased;
+      }
+      input,
+      textarea,
+      [contenteditable] {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      /* Заставка до загрузки приложения: мгновенно, без белой вспышки; убирается из корневого layout. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--boot-bg);
+        color: var(--boot-ink);
+        transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #boot.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot svg {
+        width: 88px;
+        height: 88px;
+      }
+    </style>
+    <script>
+      // Цвет заставки по сохранённой теме, чтобы тёмная тема не моргала белым.
+      (function () {
+        try {
+          var mode = (JSON.parse(localStorage.getItem('bandeja.theme') || '{}').state || {}).mode;
+          var dark = mode === 'violet' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) {
+            document.documentElement.style.setProperty('--boot-bg', '#0B0A10');
+            document.documentElement.style.setProperty('--boot-ink', '#F3F1F8');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#0B0A10');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  <link rel="icon" href="/padel/favicon.ico"/></head>
+
+  <body>
+    <noscript>Для работы приложения включи JavaScript.</noscript>
+    <div id="boot" aria-hidden="true">
+      <svg viewBox="0 0 100 192" fill="currentColor">
+        <g transform="rotate(35 50 96)">
+          <path d="M50 5 C76 5 94 26 94 56 C94 90 72 116 50 122 C28 116 6 90 6 56 C6 26 24 5 50 5 Z" />
+          <rect x="42.5" y="118" width="15" height="68" rx="6" />
+        </g>
+      </svg>
+    </div>
+    <div id="root"></div>
+  <script src="/padel/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/padel/_expo/static/js/web/__common-deb11c3319680821759eed9a195b472d.js" defer></script><script src="/padel/_expo/static/js/web/entry-79d203756d22ae062edc80009b1c00ab.js" defer></script>
+</body>
+</html>
